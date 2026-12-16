@@ -1,0 +1,33 @@
+---
+// 地圖頁的「下載」和「意見回饋」區塊。
+// 內容由 src/data/maps.ts 控制：填了 download 才會出現下載按鈕和回饋表單，沒填就顯示「即將推出」。
+// 用法：<MapDownload gameMap={gameMap} />
+import type { GameMap } from '../data/maps';
+
+interface Props {
+	gameMap: GameMap;
+}
+
+const { gameMap } = Astro.props;
+---
+
+<hr />
+<header>
+	<h4 class="actions" id="download">Download</h4>
+	{gameMap.download && gameMap.updated && <p>最後更新：{gameMap.updated}</p>}
+</header>
+{gameMap.download ? (
+	<blockquote class="no-italic">請將地圖檔解壓縮後放入Minecraft的saves資料夾中，並將材質包放入resourcepacks資料夾中</blockquote>
+	<p><a href={gameMap.download} class="button primary fit icon fa-solid fa-download" target="_blank" rel="noopener noreferrer">Map</a></p>
+) : (
+	<blockquote class="no-italic">即將推出，敬請期待！</blockquote>
+)}
+
+{gameMap.download && gameMap.feedbackForm && (
+	<hr />
+	<h4>Feedback</h4>
+	<blockquote class="no-italic">歡迎填寫表單，留下意見回饋/回報問題，這些都是我們前進的動力！</blockquote>
+	<ul class="actions">
+		<li><a href={gameMap.feedbackForm} class="button fit icon fa-solid fa-arrow-up-right-from-square" target="_blank" rel="noopener noreferrer">Google Form</a></li>
+	</ul>
+)}

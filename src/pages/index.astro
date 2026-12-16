@@ -2,7 +2,7 @@
 import { Image } from 'astro:assets';
 import HomePageLayout from '../layouts/HomePageLayout.astro';
 import { projects, projectUrl } from '../data/projects';
-import { maps, mapUrl } from '../data/maps';
+import { maps, mapUrl, newestReleasedMap } from '../data/maps';
 const pageTitle = "SRA Studio";
 
 import Joy from '../images/joy1.png';
@@ -146,10 +146,12 @@ import Lups from '../images/lups1.png';
 			<div class="inner">
 				<header>
 					<h2>Download map</h2>
-					<p>下載Minecraft地圖</p>
+					<p>{newestReleasedMap ? '下載Minecraft地圖' : `即將推出：${maps[0].subtitle}`}</p>
 				</header>
 				<ul class="actions stacked">
-					<li><a href="/maps/202608_LostDreamlandParadise/" class="button fit primary">Newest Map</a></li>
+					{newestReleasedMap
+						? <li><a href={mapUrl(newestReleasedMap)} class="button fit primary">Newest Map</a></li>
+						: <li><a href={mapUrl(maps[0])} class="button fit primary">Coming Soon</a></li>}
 					<li><a href="/maps/" class="button fit">Learn More</a></li>
 				</ul>
 			</div>

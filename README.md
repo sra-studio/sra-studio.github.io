@@ -50,6 +50,14 @@ SRA Studio 的作品網站，介紹我們在 Minecraft 製作的專案與地圖�
 
 地圖的做法相同，資料在 `src/data/maps.ts`，頁面在 `src/pages/maps/`。
 
+### 開放地圖下載
+
+只要改 `src/data/maps.ts` 裡那張地圖的資料：
+
+- `download`：下載連結。填了之後，下載按鈕、回饋表單和首頁的「Newest Map」按鈕會自動出現；沒填就顯示「即將推出」
+- `release`、`updated`：發布日期、最後更新日期
+- `images`：地圖截圖，填了才會顯示畫廊
+
 ## 🖼️ 新增專案截圖
 
 遊戲截圖的 PNG 檔案很大，放進 repo 之前請先轉檔：
