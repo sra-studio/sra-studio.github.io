@@ -15,10 +15,6 @@ import '../styles/fontawesome/css/fontawesome.css';
 import '../styles/fontawesome/css/brands.css';
 import '../styles/fontawesome/css/solid.css';
 
-// Web Icon
-import Icon from '../images/icon_64x64.png';
-import IconSRA from '../images/icon_sra.png';
-
 // Scripts
 import jqueryUrl from '../styles/js/jquery.min.js?url';
 import scrollexUrl from '../styles/js/jquery.scrollex.min.js?url';
@@ -54,10 +50,10 @@ const { title, description, image, bodyClass } = Astro.props;
 		<link rel="stylesheet" href={noscriptUrl} />
 	</noscript>
 
-    <!-- Web Icon -->
-    <link rel="icon" type="image/png" sizes="32x32" href={Icon.src}>
-    <link rel="icon" type="image/png" sizes="16x16" href={Icon.src}>
-    <link rel="icon" type="image/png" sizes="180x180" href={IconSRA.src}>
+    <!-- Web Icon（檔案在 public/） -->
+    <link rel="icon" sizes="32x32 48x48" href="/favicon.ico">
+    <link rel="icon" type="image/png" sizes="192x192" href="/icon-192.png">
+    <link rel="apple-touch-icon" href="/apple-touch-icon.png">
 
     <!-- Google tag (gtag.js) -->
     <script async src="https://www.googletagmanager.com/gtag/js?id=G-F7PQGZVBBD"></script>

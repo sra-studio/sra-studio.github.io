@@ -3,13 +3,13 @@
 // 用法：<Seo title={pageTitle} description="頁面簡介" image={Img1} />
 import { getImage } from 'astro:assets';
 import type { ImageMetadata } from 'astro';
-import DefaultImage from '../images/icon_sra.png';
+import DefaultImage from '../images/logo/banner-1200x630-dark.png';
 
 interface Props {
 	title: string;
 	/** 頁面簡介；沒有提供時使用下方的網站預設簡介 */
 	description?: string;
-	/** 分享預覽圖；沒有提供時使用網站圖示 */
+	/** 分享預覽圖；沒有提供時使用 logo 橫幅 */
 	image?: ImageMetadata;
 }
 
@@ -19,7 +19,7 @@ const PREVIEW_WIDTH = 1200;
 
 const { title, description = DEFAULT_DESCRIPTION, image } = Astro.props;
 
-// 預覽圖：截圖轉成 JPG；預設的網站圖示有透明背景，所以維持 PNG
+// 預覽圖：截圖轉成 JPG；預設的 logo 橫幅是像素圖，維持 PNG 才清晰
 const source = image ?? DefaultImage;
 const previewWidth = Math.min(source.width, PREVIEW_WIDTH);
 const previewHeight = Math.round((previewWidth * source.height) / source.width);
@@ -46,4 +46,4 @@ const imageUrl = new URL(preview.src, base).href;
 <meta property="og:image" content={imageUrl} />
 <meta property="og:image:width" content={String(previewWidth)} />
 <meta property="og:image:height" content={String(previewHeight)} />
-<meta name="twitter:card" content={image ? 'summary_large_image' : 'summary'} />
+<meta name="twitter:card" content="summary_large_image" />
