@@ -8,5 +8,11 @@ import pagefind from 'astro-pagefind';
 export default defineConfig({
   site: 'https://sra-studio.github.io',
   base: '/',
-  integrations: [preact(), pagefind()],
+  integrations: [
+    preact(),
+    // 站內搜尋不收錄防雷區塊（class="spoiler"）和反黑文字，搜尋結果才不會劇透
+    pagefind({
+      indexConfig: { excludeSelectors: ['.spoiler', '.spoiler-color-black'] },
+    }),
+  ],
 });
