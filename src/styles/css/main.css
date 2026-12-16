@@ -4432,6 +4432,26 @@ input, select, textarea {
 	cursor: pointer; /* 提示可點擊 */
 }
 
+/* 用鍵盤選到時的外框（滑鼠點擊不會出現） */
+.copyCode:focus-visible,
+.copyText:focus-visible,
+.spoiler-toggle:focus-visible,
+.spoiler-color-black:focus-visible {
+	outline: 2px solid #14716a;
+	outline-offset: 2px;
+}
+
+#menu:focus {
+	outline: 0;
+}
+
+#menu ul > li > a:focus-visible,
+#menu .close:focus-visible,
+#header nav > ul > li > a.menuToggle:focus-visible {
+	outline: 2px solid #ffffff;
+	outline-offset: -2px;
+}
+
 /* 點一下顯示內容、再點一下隱藏（由 spoiler-toggle.js 切換這個 class） */
 .spoiler-color-black.is-revealed {
 	color: #ffffff;

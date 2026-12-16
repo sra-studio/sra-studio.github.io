@@ -87,7 +87,7 @@ const { title, description, image, bodyClass } = Astro.props;
 			</div>
 
 		<!-- Copy popup -->
-			<div id="copyPopup" class="popup" role="status" aria-live="polite"><span class="icon fa-solid fa-check"></span> 已複製到剪貼簿</div>
+			<div id="copyPopup" class="popup" role="status" aria-live="polite"><span class="icon fa-solid fa-check" aria-hidden="true"></span> <span data-copy-message></span></div>
 
 		<!-- Back to top -->
 			<button id="backToTop" class="back-to-top icon fa-solid fa-arrow-up" type="button" aria-label="回到頂端" title="回到頂端"></button>
@@ -106,8 +106,7 @@ const { title, description, image, bodyClass } = Astro.props;
 
 			<!-- Add on -->
 			<script>
-				import '../styles/js/copyCode.js';
-				import '../styles/js/copyText.js';
+				import '../styles/js/copy.js';
 				import '../styles/js/spoiler-toggle.js';
 			</script>
 	</body>
