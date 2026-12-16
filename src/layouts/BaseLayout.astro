@@ -15,6 +15,9 @@ import '../styles/fontawesome/css/fontawesome.css';
 import '../styles/fontawesome/css/brands.css';
 import '../styles/fontawesome/css/solid.css';
 
+// 首頁橫幅的背景圖（main.css 也用同一張），提早載入，開場時才不會晚出現
+import HeroImage from '../images/icon_sra.webp';
+
 // Scripts
 import jqueryUrl from '../styles/js/jquery.min.js?url';
 import scrollexUrl from '../styles/js/jquery.scrollex.min.js?url';
@@ -41,6 +44,8 @@ const { title, description, image, bodyClass } = Astro.props;
     <title>{title}</title>
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <Seo title={title} description={description} image={image} />
+
+    {bodyClass === 'landing' && <link rel="preload" as="image" href={HeroImage.src} fetchpriority="high">}
 
     <!-- Fonts -->
     <link rel="preconnect" href="https://fonts.googleapis.com">

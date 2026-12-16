@@ -21,12 +21,10 @@
 			xsmall:   [ null,      '480px'  ]
 		});
 
-	// Play initial animations on page load.
-		$window.on('load', function() {
-			window.setTimeout(function() {
-				$body.removeClass('is-preload');
-			}, 100);
-		});
+	// 內容就緒就開始播放開場動畫，不等圖片和廣告載入完（這個檔案在 <body> 最後才載入）
+		window.setTimeout(function() {
+			$body.removeClass('is-preload');
+		}, 100);
 
 	// Mobile?
 		if (browser.mobile)
